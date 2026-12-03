@@ -84,6 +84,7 @@ desktop-app: $(DESKTOP_MAC_RUNTIME_DEP)
 	@cp build/macos/AppIcon.icns "$(DIST)/$(DESKTOP_APP)/Contents/Resources/AppIcon.icns"
 	@mv $(DIST)/smd-universal "$(DIST)/$(DESKTOP_APP)/Contents/MacOS/skillmanager-desktop"
 	@chmod +x "$(DIST)/$(DESKTOP_APP)/Contents/MacOS/skillmanager-desktop"
+	$(PYTHON) scripts/copy-application-notices.py "$(DIST)/$(DESKTOP_APP)/Contents/Resources"
 	@set -eu; \
 	if [ "$(BUNDLE_RUNTIME)" = "1" ]; then \
 	  mkdir -p "$(DIST)/$(DESKTOP_APP)/Contents/Resources/runtime"; \
@@ -123,6 +124,7 @@ desktop-win: winres $(DESKTOP_WIN_RUNTIME_DEP)
 	@set -eu; \
 	d="$(DIST)/pkg/SkillManager-desktop-windows-v$(VERSION)"; rm -rf "$$d"; mkdir -p "$$d"; \
 	cp "$(DIST)/SkillManager.exe" "$$d/SkillManager.exe"; cp build/windows/dist-readme.md "$$d/使用说明.md"; \
+	$(PYTHON) scripts/copy-application-notices.py "$$d"; \
 	if [ "$(BUNDLE_RUNTIME)" = "1" ]; then mkdir -p "$$d/runtime"; cp -R "$(RUNTIME_ROOT)/windows-amd64" "$$d/runtime/"; fi; \
 	$(PYTHON) -c 'import shutil,sys;shutil.make_archive(sys.argv[1], "zip", root_dir=sys.argv[2], base_dir=sys.argv[3])' "$(DIST)/pkg/SkillManager-desktop-windows-v$(VERSION)" "$(DIST)/pkg" "SkillManager-desktop-windows-v$(VERSION)"; \
 	rm -rf "$$d" "$(DIST)/SkillManager.exe"; echo "built $(DIST)/pkg/SkillManager-desktop-windows-v$(VERSION).zip"; \

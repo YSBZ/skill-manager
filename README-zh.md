@@ -12,14 +12,14 @@
 
 ### 桌面 app（macOS / Windows）
 
-从 [**GitHub Releases**](https://github.com/YSBZ/skill-manager/releases/latest)下载 v1.1.2 对应平台的桌面包，无需自行构建。
+从 [**GitHub Releases**](https://github.com/YSBZ/skill-manager/releases/latest)下载 v1.1.3 对应平台的桌面包，无需自行构建。
 
-- **macOS**：下载 `SkillManager-desktop-macos-v1.1.2.zip` 通用包，支持 Apple 芯片与 Intel。完整解压后双击 `SkillManager.app`，也可拖进「应用程序」。本次提供 ZIP 安装包。
-- **Windows**：下载并完整解压 `SkillManager-desktop-windows-v1.1.2.zip`，保留整个目录，再运行 `SkillManager.exe`（已嵌入应用图标，双击无控制台窗口）。
+- **macOS**：下载 `SkillManager-desktop-macos-v1.1.3.zip` 通用包，支持 Apple 芯片与 Intel。完整解压后双击 `SkillManager.app`，也可拖进「应用程序」。本次提供 ZIP 安装包。
+- **Windows**：下载并完整解压 `SkillManager-desktop-windows-v1.1.3.zip`，保留整个目录，再运行 `SkillManager.exe`（已嵌入应用图标，双击无控制台窗口）。
 
 > **macOS 注意**：安装包使用本地 ad-hoc 签名，未经 Apple 公证。首次打开时 Gatekeeper 可能拦截；请先确认下载来源，再按「隐私与安全性」中的系统提示操作。Apple 的说明见[此处](https://support.apple.com/en-us/102445)。
 
-> **v1.1.2 build66 升级说明**：v1.1.0 / v1.1.1 用户可通过 GitHub 应用内更新。GitHub 历史 v6.0.x 没有用于跨版本比较的递增构建号，需从 GitHub Releases 手动完整安装一次 v1.1.2。Windows v6.0.x/v1.0.0 旧版更新器只替换 exe，升级时须完整解压 ZIP 并保留 `runtime` 文件夹。详见 [CHANGELOG.md](CHANGELOG.md)。
+> **v1.1.3 build67 升级说明**：v1.1.0 / v1.1.1 用户可通过 GitHub 应用内更新。GitHub 历史 v6.0.x 没有用于跨版本比较的递增构建号，需从 GitHub Releases 手动完整安装一次 v1.1.3。Windows v6.0.x/v1.0.0 旧版更新器只替换 exe，升级时须完整解压 ZIP 并保留 `runtime` 文件夹。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 - 中央文件夹默认 `~/.skillmanage`（含 config.yaml、manifest.yaml、local 受管存储、lock、address、token）；首次启动自动创建。
 - 在应用窗口里管理一切；标题旁的 `?` 有完整使用指南，更新日志在版本号弹层里。
@@ -98,3 +98,9 @@ UI 是手写静态资源、`//go:embed` 进二进制，无前端构建链。WSL 
 ## 文档
 
 版本更新内容见 [CHANGELOG.md](CHANGELOG.md)，使用说明见应用内指南。
+
+### v1.1.3 · 中文优先 / Chinese-first discovery
+
+发现页优先显示已有中文简介和 Skill 文案，繁体转简体；没有中文时保留原文，原文件与安装标识不变。
+
+Available Chinese project and Skill copy is preferred and displayed in Simplified Chinese. Original files and installation identifiers remain unchanged.

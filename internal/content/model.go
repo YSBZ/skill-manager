@@ -37,6 +37,8 @@ type SkillRef struct {
 	Repo         string `json:"repo"`
 	Path         string `json:"path"`
 	Name         string `json:"name"`
+	DisplayName  string `json:"displayName,omitempty"`
+	Description  string `json:"description,omitempty"`
 	Verified     bool   `json:"verified"`
 }
 
@@ -61,6 +63,9 @@ type Project struct {
 	Scenes       []string   `json:"scenes"`
 	Growth       *Growth    `json:"growth,omitempty"`
 	Skills       []SkillRef `json:"skills"`
+	SummaryZH    string     `json:"summaryZh,omitempty"`
+	ReadmeZHURL  string     `json:"readmeZhUrl,omitempty"`
+	ReadmeSHA    string     `json:"readmeSha,omitempty"`
 }
 
 type Entry struct {

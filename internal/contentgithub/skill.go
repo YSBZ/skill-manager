@@ -173,6 +173,14 @@ func parseSkillFileDetails(repoID int64, repo, path string, raw []byte) (content
 		return ref, "", errors.New("skill name or description is invalid")
 	}
 	ref.Verified = true
+	ref.Description = boundedText(strings.TrimSpace(frontmatter.Description), 320)
+	body := []byte(strings.Join(lines[end+1:], "\n"))
+	ref.DisplayName = chineseMarkdownText(body, "h1", 1, 120)
+	if !hasChinese(ref.Description) {
+		if description := chineseMarkdownText(body, "p", 1, 320); description != "" {
+			ref.Description = description
+		}
+	}
 	return ref, strings.TrimSpace(frontmatter.Description), nil
 }
 

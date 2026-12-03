@@ -248,7 +248,7 @@
       card.dataset.entryId = entry.id;
       card.setAttribute("aria-pressed", String(entry.id === context.selectedId));
       text(card, "strong", String(entry.title || "未命名项目"), "discovery-card-title");
-      const capability = String(entry.summary || entry.reason || "暂无项目说明。");
+      const capability = projectSummary(entry);
       text(card, "p", capability, "content-card-summary");
       renderProjectCardFacts(card, entry);
       card.addEventListener("click", () => {
@@ -322,8 +322,9 @@
     if (metadata.stale) text(root, "p", "详情来自缓存。", "content-notice");
     text(root, "h2", String(value.title || "未命名项目"));
     const isSkillProject = project.type === "skill";
-    if (isSkillProject) externalButton(root, "查看项目说明", value.canonicalUrl);
-    text(root, "p", String(value.summary || value.reason || "暂无项目说明。"));
+    const readmeURL = safeHTTPURL(project.readmeZhUrl) || value.canonicalUrl;
+    if (isSkillProject) externalButton(root, "查看项目说明", readmeURL);
+    text(root, "p", projectSummary(value));
 
     if (isSkillProject) {
       renderSkillRefs(root, value, project);
@@ -334,7 +335,7 @@
       root.append(info);
     } else {
       renderProjectInfo(root, value, project, metadata);
-      externalButton(root, "查看项目说明", value.canonicalUrl);
+      externalButton(root, "查看项目说明", readmeURL);
     }
 
     (Array.isArray(value.paragraphs) ? value.paragraphs : []).forEach((paragraph) => {
@@ -349,6 +350,12 @@
       const message = notice && typeof notice === "object" ? (notice.message || notice.text) : typeof notice === "string" ? notice : "";
       if (typeof message === "string" && message.trim()) text(root, "p", message, "content-notice");
     });
+  }
+
+  function projectSummary(entry) {
+    const chinese = entry && entry.project && entry.project.summaryZh;
+    return typeof chinese === "string" && chinese.trim()
+      ? chinese.trim() : String(entry.summary || entry.reason || "暂无项目说明。");
   }
 
   function renderProjectInfo(parent, entry, project, metadata) {
@@ -403,7 +410,10 @@
       row.className = "discovery-skill-ref";
       const identity = document.createElement("div");
       identity.className = "discovery-skill-identity";
-      text(identity, "strong", String(ref.name || "未命名 Skill"));
+      const displayName = typeof ref.displayName === "string" ? ref.displayName.trim() : "";
+      text(identity, "strong", displayName || String(ref.name || "未命名 Skill"));
+      if (displayName && displayName !== ref.name) text(identity, "small", String(ref.name || ""), "discovery-skill-path");
+      if (typeof ref.description === "string" && ref.description.trim()) text(identity, "p", ref.description.trim(), "discovery-skill-description");
       text(identity, "small", String(ref.path || "路径缺失"), "discovery-skill-path");
       row.append(identity);
       const key = String(ref.repositoryId) + ":" + String(ref.name || "").toLowerCase();

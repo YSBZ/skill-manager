@@ -16,3 +16,6 @@
 /.superpowers/
 # isolated implementation checkouts
 /.worktrees/
+
+# Python build/test bytecode
+__pycache__/

@@ -1,10 +1,10 @@
-# SkillManager v1.1.2 桌面版（macOS）
+# SkillManager v1.1.3 桌面版（macOS）
 
 通用版，支持 macOS 13.5 或更新版本，以及 Apple 芯片与 Intel Mac。Git、npm/npx 的 JavaScript CLI 和固定版 Skills CLI 随 App 提供；使用 Node 功能时需要本机安装 Node.js 22.20.0 或更新版本。无需另外启动终端服务。
 
 ## 安装
 
-- **zip**：本次发行使用通用 ZIP。完整解压后双击 **SkillManager.app** 即可，也可拖进「应用程序」以便以后启动。
+- **zip**：本次 GitLab 发行使用通用 ZIP。完整解压后双击 **SkillManager.app** 即可，也可拖进「应用程序」以便以后启动。
 - **dmg（若提供）**：双击打开，把 **SkillManager.app** 拖到「应用程序」（Applications）。
 
 Git 与 npm/Skills CLI 文件保存在 App 内，缓存和配置写入用户目录，直接从解压目录运行也不需要终端。缺少合适的本机 Node.js 不影响 App 启动、资讯、日历、模型榜和本地内容查看。
@@ -26,7 +26,7 @@ Git 与 npm/Skills CLI 文件保存在 App 内，缓存和配置写入用户目�
 - 右上角「同步本地」重新扫描本地技能，Git 仓库也可在来源区域更新。
 - App 内含运行所需服务，双击即可打开，无需手动启动服务。Git、npm 的 JavaScript CLI 和 Skills CLI 随包提供；执行安装等 Node 操作要求本机 Node.js 22.20.0 或更新版本。缺少或过旧时，应用只在相关操作中提示官方下载页；资讯和本地浏览不依赖 Node。
 - Skill 源、设置和资讯缓存保存在本机 `~/.skillmanage/`，不会写进或随 App 包分发；更换/升级 App 不会打包这些个人数据。
-- GitHub v1.1.0 / v1.1.1 用户可按应用内提示更新；GitHub 历史 v6.0.x 无法自动识别此次跨版本号变化，请从 [GitHub Releases](https://github.com/YSBZ/skill-manager/releases/latest) 手动安装 v1.1.2。
+- 从 GitLab v1.0.0 build63 可在 macOS App 内升级到 v1.1.3 build67。GitHub 旧版 v6.0.x 无法自动识别此次跨版本号变化，请先从 [GitHub Releases](https://github.com/YSBZ/skill-manager/releases/latest) 手动安装 v1.1.3；之后按新版应用内提示更新。
 
 v1.1.0 / v1.1.1 用户可按应用内提示更新到本版。
 

@@ -80,6 +80,9 @@ func (c *Catalog) Feed(ctx context.Context, query Query) (Page, error) {
 		}
 
 		rows := orderFeedEntries(entries, q, c.now())
+		for i := range rows {
+			rows[i] = simplifyProjectCopy(rows[i])
+		}
 		rows = filterEntries(rows, q)
 		if offset > len(rows) {
 			return Page{}, ErrCursorExpired
@@ -139,7 +142,7 @@ func (c *Catalog) Entry(ctx context.Context, id string) (EntryResult, error) {
 			continue
 		}
 		sources := sourceNamesForEntry(entry, indexCheckpoints(checkpoints))
-		return EntryResult{Entry: entry, Meta: buildMeta(version, checkpoints, coverage, notices, sources, c.now())}, nil
+		return EntryResult{Entry: simplifyProjectCopy(entry), Meta: buildMeta(version, checkpoints, coverage, notices, sources, c.now())}, nil
 	}
 	return EntryResult{}, ErrCursorExpired
 }
@@ -753,16 +756,23 @@ func entryHasScene(entry Entry, scene string) bool {
 }
 
 func entryMatches(entry Entry, needle string) bool {
+	simplifiedNeedle := needle
+	if entry.Kind == "project" {
+		simplifiedNeedle = simplifiedCopy(needle)
+	}
 	fields := []string{entry.ID, entry.Title, entry.Summary, entry.Reason, entry.Category, entry.Source.Name, entry.Attribution.Name}
 	if entry.Project != nil {
 		fields = append(fields, entry.Project.Repo, entry.Project.Type)
 		fields = append(fields, entry.Project.Scenes...)
 		for _, skill := range entry.Project.Skills {
-			fields = append(fields, skill.Repo, skill.Path, skill.Name)
+			fields = append(fields, skill.Repo, skill.Path, skill.Name, skill.DisplayName, skill.Description)
 		}
 	}
 	for _, field := range fields {
 		if strings.Contains(strings.ToLower(field), needle) {
+			return true
+		}
+		if entry.Kind == "project" && strings.Contains(strings.ToLower(simplifiedCopy(field)), simplifiedNeedle) {
 			return true
 		}
 	}

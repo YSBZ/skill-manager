@@ -1,5 +1,16 @@
 # 更新日志 / Changelog
 
+## v1.1.3 · build 67 · 2026-12-02
+
+- 发现页的项目卡片和详情优先显示仓库已有的中文简介，并链接到相应的中文 README；没有中文时保留原文。
+- Skill 列表优先展示已有中文名称和说明，同时保留原安装名和文件路径，安装身份与验证要求保持不变。
+- 繁体中文在展示时转换为简体中文，支持简繁关键词搜索；不修改原始文件和缓存来源内容，不调用在线翻译服务。
+- 改进中文来源选择、缓存复用和失败回退，避免子插件说明替代整个项目简介；日文、韩文和英文原文正常保留。
+
+v1.1.0 / v1.1.1 / v1.1.2 用户可使用所用渠道的应用内更新。更早的 Windows 版本及 GitHub 历史 v6.0.x 仍需下载完整 ZIP；Windows 保留 runtime 目录。新中文 README 字段会随后续项目采集补齐。
+
+**English:** Discovery now prefers available Chinese project introductions and Skill display names/descriptions, renders Traditional Chinese copy in Simplified Chinese, and supports both scripts in search. Original Skill identifiers, paths, source files and cached source text remain unchanged. Missing Chinese copy falls back to the original language without online translation.
+
 ## v1.1.2 · build 66 · 2026-11-13
 
 - “我的技能”保留断链和目标缺少 SKILL.md 的异常条目，展示入口、链接目标和真实来源。

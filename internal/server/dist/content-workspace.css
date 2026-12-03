@@ -1028,6 +1028,12 @@
   margin-top: 2px;
 }
 
+.discovery-skill-description {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
 .discovery-skill-ref .discovery-install-reason,
 .discovery-skill-ref .discovery-install-status {
   flex: 1 0 100%;

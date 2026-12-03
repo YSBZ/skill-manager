@@ -447,6 +447,55 @@ test("Skill references and their total appear before collapsed project facts", a
   assert.ok(projectLink, "the safe project link remains available near the title");
 });
 
+test("discovery prefers available Chinese copy without changing install identities", async () => {
+  const project = standardProject({
+    summaryZh: "将项目整理成可搜索的知识图谱。",
+    readmeZhUrl: "https://github.com/acme/tools/blob/main/READMEs/README.zh-CN.md",
+    skills: [skillRef("skills/review/SKILL.md", {
+      displayName: "代码审阅助手", description: "检查代码变更与潜在问题。",
+    })],
+  });
+  const entry = projectEntry("project_chinese", "acme/tools", project);
+  const workspace = makeWorkspace({ request: async ({ url }) => url === "/api/content/status"
+    ? { sources: [], coverage: {}, notices: [] }
+    : url.includes("/api/content/feed") ? { status: 200, data: feed([entry]), etag: '"zh-feed"' }
+      : { status: 200, data: { entry, meta: {} }, etag: '"zh-detail"' } });
+  activateDiscovery(workspace);
+  await settle();
+  const card = buttons(workspace.elements["discovery-cards"])[0];
+  assert.match(card.textContent, /将项目整理成可搜索的知识图谱/);
+  assert.doesNotMatch(card.textContent, /Project capability description/);
+  card.click();
+  await settle();
+  const detail = workspace.elements["discovery-detail"];
+  assert.match(detail.textContent, /代码审阅助手/);
+  assert.match(detail.textContent, /检查代码变更与潜在问题/);
+  assert.match(detail.textContent, /review-helper/, "technical installation name remains visible");
+  assert.match(detail.textContent, /skills\/review\/SKILL.md/);
+  assert.equal(buttons(detail).filter((button) => button.textContent === "安装 Skill").length, 1);
+  buttons(detail).find((button) => button.textContent === "查看项目说明").click();
+  assert.deepEqual(workspace.externalURLs, [project.readmeZhUrl]);
+});
+
+test("discovery keeps original copy when Chinese text is empty or unavailable", async () => {
+  const entry = projectEntry("project_english", "acme/tools", standardProject({
+    summaryZh: "  ", readmeZhUrl: "javascript:alert(1)",
+    skills: [skillRef("skills/review/SKILL.md", { displayName: "", description: "Reviews code changes." })],
+  }));
+  const workspace = makeWorkspace({ request: async ({ url }) => url === "/api/content/status"
+    ? { sources: [], coverage: {}, notices: [] }
+    : url.includes("/api/content/feed") ? { status: 200, data: feed([entry]), etag: '"en-feed"' }
+      : { status: 200, data: { entry, meta: {} }, etag: '"en-detail"' } });
+  activateDiscovery(workspace);
+  await settle();
+  buttons(workspace.elements["discovery-cards"])[0].click();
+  await settle();
+  assert.match(workspace.elements["discovery-detail"].textContent, /Project capability description/);
+  assert.match(workspace.elements["discovery-detail"].textContent, /Reviews code changes/);
+  buttons(workspace.elements["discovery-detail"]).find((button) => button.textContent === "查看项目说明").click();
+  assert.deepEqual(workspace.externalURLs, [entry.canonicalUrl]);
+});
+
 test("growth labels report only complete seven-day source additions as near-seven-day growth", async () => {
   const entries = [
     projectEntry("project_full", "full", standardProject()),

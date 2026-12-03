@@ -74,3 +74,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Simplified Chinese presentation
+
+The application uses `github.com/go-ego/gocc` v0.10.0 (Apache-2.0) with embedded OpenCC dictionaries and `github.com/vcaesar/cedar` v0.50.1 (BSD-2-Clause) for local t2s conversion. Original license texts are included under application-licenses/gocc/ and application-licenses/cedar/. No extra runtime or online translation service is required.

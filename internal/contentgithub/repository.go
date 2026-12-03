@@ -28,6 +28,8 @@ type repositoryMetadata struct {
 type treeEvidence struct {
 	Complete   bool
 	SkillPaths []string
+	ReadmePath string
+	ReadmeSHA  string
 }
 
 type repositoryInspection struct {
@@ -59,6 +61,7 @@ func decodeTree(data []byte) (treeEvidence, error) {
 		Tree      *[]struct {
 			Path string `json:"path"`
 			Type string `json:"type"`
+			SHA  string `json:"sha"`
 		} `json:"tree"`
 	}
 	if err := json.Unmarshal(data, &wire); err != nil {
@@ -71,6 +74,9 @@ func decodeTree(data []byte) (treeEvidence, error) {
 	for _, item := range *wire.Tree {
 		if item.Type == "blob" && (item.Path == "SKILL.md" || strings.HasSuffix(item.Path, "/SKILL.md")) {
 			result.SkillPaths = append(result.SkillPaths, item.Path)
+		}
+		if item.Type == "blob" && preferredChineseReadme(item.Path, result.ReadmePath) {
+			result.ReadmePath, result.ReadmeSHA = item.Path, item.SHA
 		}
 	}
 	sort.Strings(result.SkillPaths)
@@ -133,15 +139,28 @@ func (c *Client) fetchTree(ctx context.Context, now time.Time, fullName, branch 
 }
 
 func (c *Client) fetchSkillContents(ctx context.Context, now time.Time, fullName, path, branch string) ([]byte, error) {
-	base, err := repositoryAPIPath(fullName)
-	if err != nil {
-		return nil, err
-	}
 	if !validSkillPath(path) {
 		return nil, errors.New("invalid skill file path")
 	}
+	file, err := c.fetchRepositoryFile(ctx, now, fullName, path, branch)
+	return file.Content, err
+}
+
+type repositoryFile struct {
+	Content []byte
+	SHA     string
+}
+
+func (c *Client) fetchRepositoryFile(ctx context.Context, now time.Time, fullName, path, branch string) (repositoryFile, error) {
+	base, err := repositoryAPIPath(fullName)
+	if err != nil {
+		return repositoryFile{}, err
+	}
+	if !validRepositoryFilePath(path) {
+		return repositoryFile{}, errors.New("invalid repository file path")
+	}
 	if !validBranchRef(branch) {
-		return nil, errors.New("github repository default branch is invalid")
+		return repositoryFile{}, errors.New("github repository default branch is invalid")
 	}
 	pathSegments := strings.Split(path, "/")
 	for i, segment := range pathSegments {
@@ -153,12 +172,14 @@ func (c *Client) fetchSkillContents(ctx context.Context, now time.Time, fullName
 		Path     string `json:"path"`
 		Encoding string `json:"encoding"`
 		Content  string `json:"content"`
+		SHA      string `json:"sha"`
 	}
 	if err := c.getJSON(ctx, now, "core", endpoint, url.Values{"ref": {branch}}, &wire); err != nil {
-		return nil, err
+		return repositoryFile{}, err
 	}
 	if wire.Type != "file" || wire.Path != path || wire.Encoding != "base64" {
-		return nil, errors.New("github contents response does not match requested skill file")
+		return repositoryFile{}, errors.New("github contents response does not match requested file")
 	}
-	return decodeSkillBase64(wire.Content)
+	body, err := decodeSkillBase64(wire.Content)
+	return repositoryFile{Content: body, SHA: wire.SHA}, err
 }

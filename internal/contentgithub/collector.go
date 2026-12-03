@@ -232,6 +232,9 @@ func (c *Collector) processCandidate(ctx context.Context, now time.Time, candida
 		}
 	}
 	entry := normalizeProject(metadata, inspection.Skills, growth)
+	if err := c.localizeProject(ctx, now, metadata, inspection.Tree, oldEntry, &entry); isRateLimitPause(err, now) {
+		growthErr = errors.Join(growthErr, err)
+	}
 	if !inspection.Complete {
 		// Repository metadata and a complete tree are enough for discovery.
 		// The inspector leaves every SkillRef unverified, so listing a project

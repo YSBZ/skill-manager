@@ -12,14 +12,14 @@ Core idea: links point at **live git mirrors**, and a daily `fetch` makes every 
 
 ### Desktop app (macOS / Windows)
 
-Download v1.1.2 for your platform from [**GitHub Releases**](https://github.com/YSBZ/skill-manager/releases/latest); no build is needed.
+Download v1.1.3 for your platform from [**GitHub Releases**](https://github.com/YSBZ/skill-manager/releases/latest); no build is needed.
 
-- **macOS**: download the universal `SkillManager-desktop-macos-v1.1.2.zip` for Apple Silicon and Intel. Fully extract it and open `SkillManager.app`, or move it to Applications. This release is distributed as a ZIP.
-- **Windows**: download `SkillManager-desktop-windows-v1.1.2.zip`, fully extract it, and run `SkillManager.exe` (app icon embedded, no console window on double-click).
+- **macOS**: download the universal `SkillManager-desktop-macos-v1.1.3.zip` for Apple Silicon and Intel. Fully extract it and open `SkillManager.app`, or move it to Applications. This release is distributed as a ZIP.
+- **Windows**: download `SkillManager-desktop-windows-v1.1.3.zip`, fully extract it, and run `SkillManager.exe` (app icon embedded, no console window on double-click).
 
 > **macOS note**: the package uses local ad-hoc signing and is not Apple-notarized. Gatekeeper may block the first launch; follow macOS's Privacy & Security prompt after confirming the download. Apple documents the available steps [here](https://support.apple.com/en-us/102445).
 
-> **Upgrade note (v1.1.2 build 66)**: v1.1.0 and v1.1.1 users can update in-app through GitHub. GitHub v6.0.x releases do not carry the release code used to order this version change, so install v1.1.2 once from GitHub Releases. Windows users upgrading from v6.0.x or v1.0.0 must fully extract the ZIP and keep its `runtime` folder; the old updater only replaces the executable. See [CHANGELOG.md](CHANGELOG.md).
+> **Upgrade note (v1.1.3 build 67)**: v1.1.0 and v1.1.1 users can update in-app through GitHub. GitHub v6.0.x releases do not carry the release code used to order this version change, so install v1.1.3 once from GitHub Releases. Windows users upgrading from v6.0.x or v1.0.0 must fully extract the ZIP and keep its `runtime` folder; the old updater only replaces the executable. See [CHANGELOG.md](CHANGELOG.md).
 
 - The central folder defaults to `~/.skillmanage` (config.yaml, manifest.yaml, the `local` managed store, lock, address, token); created automatically on first launch.
 - Manage everything from the app window; the `?` next to the title has the full guide, and the changelog lives in the version popover.
@@ -98,3 +98,9 @@ The UI is hand-written static assets, `//go:embed`-ed into the binary — no fro
 ## Documentation
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes and the in-app guide for usage instructions.
+
+### v1.1.3 · 中文优先 / Chinese-first discovery
+
+发现页优先显示已有中文简介和 Skill 文案，繁体转简体；没有中文时保留原文，原文件与安装标识不变。
+
+Available Chinese project and Skill copy is preferred and displayed in Simplified Chinese. Original files and installation identifiers remain unchanged.
